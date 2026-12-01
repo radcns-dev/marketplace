@@ -17,6 +17,11 @@
       "name": "deliverable-docs",
       "description": "납품 산출물(docs/output) 생성·검증·검수 절차 — ERD·테이블/API 정의서·코드·배치·구성도와 PDF",
       "source": { "source": "github", "repo": "radcns-dev/deliverable-docs" }
+    },
+    {
+      "name": "constitution-workflow",
+      "description": "헌법(constitution) 문서 체계 + PDCA 작업 루프 + 멀티 에이전트 오케스트레이션을 프로젝트에 적용하는 작업 방법론 스킬",
+      "source": { "source": "github", "repo": "radcns-dev/constitution-workflow" }
     }
   ]
 }
