@@ -1,0 +1,12 @@
+{
+  "name": "radcns-dev",
+  "description": "RADCNS 사내용 Claude Code 플러그인 목록",
+  "owner": { "name": "RADCNS" },
+  "plugins": [
+    {
+      "name": "mem-janitor",
+      "description": "claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리한다. /mem-cleanup 명령 포함",
+      "source": { "source": "github", "repo": "radcns-dev/mem-janitor" }
+    }
+  ]
+}

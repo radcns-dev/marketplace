@@ -1,0 +1,79 @@
+# RADCNS 플러그인 목록 (radcns-dev)
+
+RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설치하기 위한 마켓플레이스입니다. 이 저장소에는 목록(`.claude-plugin/marketplace.json`)만 있고, 플러그인 각각은 GitHub 조직 `radcns-dev` 밑의 자기 저장소에 있습니다.
+
+## 들어 있는 플러그인
+
+| 플러그인 | 하는 일 | 저장소 |
+|---|---|---|
+| `mem-janitor` | claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리합니다. `/mem-cleanup` 명령이 있습니다. | https://github.com/radcns-dev/mem-janitor |
+
+### 이전 예정 (아직 이 목록에 없음)
+
+| 플러그인 | 하는 일 | 상태 |
+|---|---|---|
+| `writing-style` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙 | 이전 예정 — 결정 대기 |
+| `constitution-workflow` | 헌법 기반 문서 체계·PDCA·멀티 에이전트 작업 방식 | 이전 예정 — 결정 대기 |
+
+## 설치
+
+GitHub 조직 `radcns-dev` 의 저장소를 읽을 수 있어야 합니다. 터미널에서 `git ls-remote https://github.com/radcns-dev/marketplace.git` 이 되면 준비된 것입니다. 안 되면 조직에 초대받았는지 확인하고 GitHub 로그인(`gh auth login` 등)을 먼저 해 두세요.
+
+Claude Code 안에서:
+
+```
+/plugin marketplace add radcns-dev/marketplace
+/plugin install mem-janitor@radcns-dev
+```
+
+설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
+
+- 목록 새로 받기: `/plugin marketplace update radcns-dev`
+- 지우기: `/plugin uninstall mem-janitor@radcns-dev`
+
+예전에 같은 이름(`radcns-dev`)의 마켓플레이스를 다른 주소로 등록해 둔 적이 있으면 이름이 겹칩니다. `/plugin marketplace remove radcns-dev` 로 옛 것을 지운 뒤 위 명령으로 다시 등록하세요.
+
+## 개발자용 — 로컬에서 시험하기
+
+목록 저장소와 플러그인 저장소를 한 폴더 밑에 나란히 받아 놓고 작업합니다.
+
+```bash
+mkdir ai-worksets && cd ai-worksets
+git clone https://github.com/radcns-dev/marketplace.git
+git clone https://github.com/radcns-dev/mem-janitor.git
+```
+
+고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소가 자기 마켓플레이스 정의를 갖고 있으면(예: `mem-janitor`) Claude Code 안에서:
+
+```
+/plugin marketplace add /받은/경로/ai-worksets/mem-janitor
+/plugin install mem-janitor@mem-janitor
+```
+
+시험이 끝나면 `/plugin uninstall mem-janitor@mem-janitor` 와 `/plugin marketplace remove mem-janitor` 로 치우고, 위의 정식 설치로 돌아갑니다.
+
+올리기 전에 확인:
+
+```bash
+claude plugin validate mem-janitor      # 플러그인
+claude plugin validate marketplace      # 이 목록
+```
+
+## 플러그인 추가하기
+
+1. 플러그인을 조직 `radcns-dev` 밑 자기 저장소로 만듭니다. 이름은 `claude-`·`anthropic-` 으로 시작할 수 없습니다(예약 이름).
+2. `.claude-plugin/marketplace.json` 의 `plugins` 에 항목을 더합니다.
+
+   ```json
+   {
+     "name": "플러그인-이름",
+     "description": "한 줄 설명",
+     "source": { "source": "github", "repo": "radcns-dev/플러그인-이름" }
+   }
+   ```
+
+3. `claude plugin validate .` 가 통과하는지 확인하고 올립니다.
+
+## 라이선스
+
+사내 전용입니다. 회사 밖으로 배포하지 않습니다.
