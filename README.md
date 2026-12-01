@@ -7,12 +7,13 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 | 플러그인 | 하는 일 | 저장소 |
 |---|---|---|
 | `mem-janitor` | claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리합니다. `/mem-cleanup` 명령이 있습니다. | https://github.com/radcns-dev/mem-janitor |
+| `writing-style` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙입니다. 개발 저장소의 커밋을 납품용 저장소로 옮기는 `deliver` 스킬도 들어 있습니다. | https://github.com/radcns-dev/writing-style |
+| `deliverable-docs` | 납품 산출물(ERD, 테이블·API 정의서, 코드·배치 목록, 구성도와 PDF)을 만들고 검증·검수하는 절차입니다. `writing-style` 과 짝으로 씁니다. | https://github.com/radcns-dev/deliverable-docs |
 
 ### 이전 예정 (아직 이 목록에 없음)
 
 | 플러그인 | 하는 일 | 상태 |
 |---|---|---|
-| `writing-style` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙 | 이전 예정 — 결정 대기 |
 | `constitution-workflow` | 헌법 기반 문서 체계·PDCA·멀티 에이전트 작업 방식 | 이전 예정 — 결정 대기 |
 
 ## 설치
@@ -24,14 +25,16 @@ Claude Code 안에서:
 ```
 /plugin marketplace add radcns-dev/marketplace
 /plugin install mem-janitor@radcns-dev
+/plugin install writing-style@radcns-dev
+/plugin install deliverable-docs@radcns-dev
 ```
 
-설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
+필요한 것만 골라 설치하면 됩니다. 설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
 
 - 목록 새로 받기: `/plugin marketplace update radcns-dev`
 - 지우기: `/plugin uninstall mem-janitor@radcns-dev`
 
-예전에 같은 이름(`radcns-dev`)의 마켓플레이스를 다른 주소로 등록해 둔 적이 있으면 이름이 겹칩니다. `/plugin marketplace remove radcns-dev` 로 옛 것을 지운 뒤 위 명령으로 다시 등록하세요.
+예전에 같은 이름(`radcns-dev`)의 마켓플레이스를 다른 주소로 등록해 둔 적이 있으면 이름이 겹칩니다(`writing-style` 이나 `deliverable-docs` 저장소를 직접 추가했던 경우가 그렇습니다). `/plugin marketplace remove radcns-dev` 로 옛 것을 지운 뒤 위 명령으로 다시 등록하세요.
 
 ## 개발자용 — 로컬에서 시험하기
 
@@ -41,6 +44,8 @@ Claude Code 안에서:
 mkdir ai-worksets && cd ai-worksets
 git clone https://github.com/radcns-dev/marketplace.git
 git clone https://github.com/radcns-dev/mem-janitor.git
+git clone https://github.com/radcns-dev/writing-style.git
+git clone https://github.com/radcns-dev/deliverable-docs.git
 ```
 
 고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소가 자기 마켓플레이스 정의를 갖고 있으면(예: `mem-janitor`) Claude Code 안에서:
