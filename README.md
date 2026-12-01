@@ -6,7 +6,7 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 
 | 플러그인 | 하는 일 | 저장소 |
 |---|---|---|
-| `mem-janitor` | claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리합니다. `/mem-cleanup` 명령이 있습니다. | https://github.com/radcns-dev/mem-janitor |
+| `mem-janitor` | claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리합니다. `/mem-cleanup` 명령이 있습니다. | https://github.com/radcns-dev/claude-mem-janitor (저장소 이름은 `claude-mem-janitor`, 플러그인 이름은 `mem-janitor` — `claude-` 는 플러그인 예약어) |
 | `writing-style-skill` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙입니다. 개발 저장소의 커밋을 납품용 저장소로 옮기는 `deliver` 스킬도 들어 있습니다. | https://github.com/radcns-dev/writing-style-skill |
 | `deliverable-docs-skill` | 납품 산출물(ERD, 테이블·API 정의서, 코드·배치 목록, 구성도와 PDF)을 만들고 검증·검수하는 절차입니다. `writing-style-skill` 과 짝으로 씁니다. | https://github.com/radcns-dev/deliverable-docs-skill |
 
@@ -45,7 +45,7 @@ Claude Code 안에서:
 ```bash
 mkdir ai-worksets && cd ai-worksets
 git clone https://github.com/radcns-dev/marketplace.git
-git clone https://github.com/radcns-dev/mem-janitor.git
+git clone https://github.com/radcns-dev/claude-mem-janitor.git
 git clone https://github.com/radcns-dev/writing-style-skill.git
 git clone https://github.com/radcns-dev/deliverable-docs-skill.git
 ```
@@ -53,7 +53,7 @@ git clone https://github.com/radcns-dev/deliverable-docs-skill.git
 고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소가 자기 마켓플레이스 정의를 갖고 있으면(예: `mem-janitor`) Claude Code 안에서:
 
 ```
-/plugin marketplace add /받은/경로/ai-worksets/mem-janitor
+/plugin marketplace add /받은/경로/ai-worksets/claude-mem-janitor
 /plugin install mem-janitor@mem-janitor
 ```
 
@@ -62,7 +62,7 @@ git clone https://github.com/radcns-dev/deliverable-docs-skill.git
 올리기 전에 확인:
 
 ```bash
-claude plugin validate mem-janitor      # 플러그인
+claude plugin validate claude-mem-janitor      # 플러그인
 claude plugin validate marketplace      # 이 목록
 ```
 
