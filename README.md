@@ -9,7 +9,6 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 | `mem-janitor` | claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리합니다. `/mem-cleanup` 명령이 있습니다. | https://github.com/radcns-dev/mem-janitor |
 | `writing-style-skill` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙입니다. 개발 저장소의 커밋을 납품용 저장소로 옮기는 `deliver` 스킬도 들어 있습니다. | https://github.com/radcns-dev/writing-style-skill |
 | `deliverable-docs-skill` | 납품 산출물(ERD, 테이블·API 정의서, 코드·배치 목록, 구성도와 PDF)을 만들고 검증·검수하는 절차입니다. `writing-style-skill` 과 짝으로 씁니다. | https://github.com/radcns-dev/deliverable-docs-skill |
-| `constitution-workflow-skill` | 헌법(constitution) 문서 체계, PDCA 작업 루프, 멀티 에이전트 오케스트레이션을 프로젝트에 적용하는 작업 방법론 스킬입니다. | https://github.com/radcns-dev/constitution-workflow-skill |
 
 ### 이름 규칙
 
@@ -17,7 +16,7 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 - MCP 서버를 담은 플러그인은 `-mcp` 를 붙입니다.
 - 훅이나 명령이 있는 플러그인은 이름 그대로 둡니다(`mem-janitor`).
 
-스킬을 부르는 이름은 `<플러그인>:<스킬>` 입니다. 예: `/writing-style-skill:deliver`. 이름을 바꾸기 전에 `writing-style`, `deliverable-docs`, `constitution-workflow` 로 설치해 둔 곳은 옛 것을 지우고 새 이름으로 설치합니다.
+스킬을 부르는 이름은 `<플러그인>:<스킬>` 입니다. 예: `/writing-style-skill:deliver`. 이름을 바꾸기 전에 `writing-style`, `deliverable-docs` 로 설치해 둔 곳은 옛 것을 지우고 새 이름으로 설치합니다.
 
 ## 설치
 
@@ -30,7 +29,6 @@ Claude Code 안에서:
 /plugin install mem-janitor@radcns-dev
 /plugin install writing-style-skill@radcns-dev
 /plugin install deliverable-docs-skill@radcns-dev
-/plugin install constitution-workflow-skill@radcns-dev
 ```
 
 필요한 것만 골라 설치하면 됩니다. 설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
@@ -50,7 +48,6 @@ git clone https://github.com/radcns-dev/marketplace.git
 git clone https://github.com/radcns-dev/mem-janitor.git
 git clone https://github.com/radcns-dev/writing-style-skill.git
 git clone https://github.com/radcns-dev/deliverable-docs-skill.git
-git clone https://github.com/radcns-dev/constitution-workflow-skill.git
 ```
 
 고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소가 자기 마켓플레이스 정의를 갖고 있으면(예: `mem-janitor`) Claude Code 안에서:
