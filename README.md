@@ -102,4 +102,4 @@ claude plugin validate marketplace      # 이 목록
 
 ## 라이선스
 
-사내 전용입니다. 회사 밖으로 배포하지 않습니다.
+MIT 입니다. `LICENSE` 참고. 목록과 `radcns-all` 이 이 저장소의 `LICENSE` 를 따르고, 각 플러그인은 자기 저장소의 `LICENSE` 를 따릅니다(모두 MIT).
