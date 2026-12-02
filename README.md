@@ -4,19 +4,19 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 
 ## 들어 있는 플러그인
 
-| 플러그인 | 하는 일 | 저장소 |
-|---|---|---|
-| `mem-janitor` | claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리합니다. `/mem-cleanup` 명령이 있습니다. | https://github.com/radcns-dev/claude-mem-janitor (저장소 이름은 `claude-mem-janitor`, 플러그인 이름은 `mem-janitor` — `claude-` 는 플러그인 예약어) |
-| `writing-style-skill` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙입니다. 개발 저장소의 커밋을 납품용 저장소로 옮기는 `deliver` 스킬도 들어 있습니다. | https://github.com/radcns-dev/writing-style-skill |
-| `deliverable-docs-skill` | 납품 산출물(ERD, 테이블·API 정의서, 코드·배치 목록, 구성도와 PDF)을 만들고 검증·검수하는 절차입니다. `writing-style-skill` 과 짝으로 씁니다. | https://github.com/radcns-dev/deliverable-docs-skill |
+플러그인마다 자기 저장소가 있고, 이 목록은 그 저장소들을 가리키기만 합니다. 필요한 것만 골라 설치합니다.
+
+| 플러그인 | 부르는 이름 | 하는 일 | 저장소 |
+|---|---|---|---|
+| `radcns-writing-style` | `radcns-writing-style:writing-style` (자동)<br>`/radcns-writing-style:deliver` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙. 개발 저장소의 커밋을 납품용 저장소로 옮기는 `deliver` 스킬도 들어 있습니다. | https://github.com/radcns-dev/writing-style-skill |
+| `radcns-deliverable-docs` | `radcns-deliverable-docs:deliverable-docs` (자동) | 납품 산출물(ERD, 테이블·API 정의서, 코드·배치 목록, 구성도와 PDF)을 만들고 검증·검수하는 절차. `radcns-writing-style` 과 짝으로 씁니다. | https://github.com/radcns-dev/deliverable-docs-skill |
+| `radcns-mem-janitor` | `/radcns-mem-janitor:mem-cleanup` + 세션 시작 훅 | claude-mem 이 남기는 찌꺼기를 하루 한 번 정리합니다. claude-mem 을 안 쓰면 아무것도 하지 않습니다. | https://github.com/radcns-dev/claude-mem-janitor |
 
 ### 이름 규칙
 
-- 스킬만 든 플러그인은 이름 끝에 `-skill` 을 붙입니다(`writing-style-skill`).
-- MCP 서버를 담은 플러그인은 `-mcp` 를 붙입니다.
-- 훅이나 명령이 있는 플러그인은 이름 그대로 둡니다(`mem-janitor`).
-
-스킬을 부르는 이름은 `<플러그인>:<스킬>` 입니다. 예: `/writing-style-skill:deliver`. 이름을 바꾸기 전에 `writing-style`, `deliverable-docs` 로 설치해 둔 곳은 옛 것을 지우고 새 이름으로 설치합니다.
+- 플러그인 이름은 `radcns-<이름>` 입니다. 부르는 이름은 `<플러그인>:<스킬>` 이라 `radcns-<이름>:<스킬>` 이 됩니다.
+- 저장소 이름은 종류를 붙입니다. 스킬만 든 것은 `-skill`, MCP 서버는 `-mcp`. 그래서 저장소 이름과 플러그인 이름은 다를 수 있습니다.
+- `claude-`, `anthropic-` 으로 시작하는 플러그인 이름은 쓸 수 없습니다(예약 이름).
 
 ## 설치
 
@@ -26,17 +26,27 @@ Claude Code 안에서:
 
 ```
 /plugin marketplace add radcns-dev/marketplace
-/plugin install mem-janitor@radcns-dev
-/plugin install writing-style-skill@radcns-dev
-/plugin install deliverable-docs-skill@radcns-dev
+/plugin install radcns-writing-style@radcns-dev
+/plugin install radcns-deliverable-docs@radcns-dev
+/plugin install radcns-mem-janitor@radcns-dev
 ```
 
 필요한 것만 골라 설치하면 됩니다. 설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
 
 - 목록 새로 받기: `/plugin marketplace update radcns-dev`
-- 지우기: `/plugin uninstall mem-janitor@radcns-dev`
+- 지우기: `/plugin uninstall radcns-mem-janitor@radcns-dev`
 
-예전에 같은 이름(`radcns-dev`)의 마켓플레이스를 다른 주소로 등록해 둔 적이 있으면 이름이 겹칩니다(이름을 바꾸기 전의 `writing-style` 이나 `deliverable-docs` 저장소를 직접 추가했던 경우가 그렇습니다). `/plugin marketplace remove radcns-dev` 로 옛 것을 지운 뒤 위 명령으로 다시 등록하세요.
+### 예전 이름으로 설치해 둔 경우
+
+플러그인 이름이 두 번 바뀌었습니다. 같은 스킬이 두 번 잡히지 않게 옛 것을 지우고 새 이름으로 설치합니다. 프로젝트 문서(CLAUDE.md 등)에 옛 부르는 이름이 적혀 있으면 고칩니다.
+
+| 지금 | 예전 이름 |
+|---|---|
+| `radcns-writing-style` | `writing-style-skill`, `writing-style` |
+| `radcns-deliverable-docs` | `deliverable-docs-skill`, `deliverable-docs` |
+| `radcns-mem-janitor` | `mem-janitor` |
+
+예전에 같은 이름(`radcns-dev`)의 마켓플레이스를 다른 주소(gitlab 등)로 등록해 둔 적이 있으면 이름이 겹칩니다. `/plugin marketplace remove radcns-dev` 로 옛 것을 지운 뒤 위 명령으로 다시 등록하세요.
 
 ## 개발자용 — 로컬에서 시험하기
 
@@ -50,14 +60,14 @@ git clone https://github.com/radcns-dev/writing-style-skill.git
 git clone https://github.com/radcns-dev/deliverable-docs-skill.git
 ```
 
-고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소가 자기 마켓플레이스 정의를 갖고 있으면(예: `mem-janitor`) Claude Code 안에서:
+고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소는 저마다 플러그인 이름과 같은 이름의 시험용 목록을 갖고 있습니다. 예를 들어 `radcns-mem-janitor` 는 Claude Code 안에서:
 
 ```
 /plugin marketplace add /받은/경로/ai-worksets/claude-mem-janitor
-/plugin install mem-janitor@mem-janitor
+/plugin install radcns-mem-janitor@radcns-mem-janitor
 ```
 
-시험이 끝나면 `/plugin uninstall mem-janitor@mem-janitor` 와 `/plugin marketplace remove mem-janitor` 로 치우고, 위의 정식 설치로 돌아갑니다.
+시험이 끝나면 `/plugin uninstall radcns-mem-janitor@radcns-mem-janitor` 와 `/plugin marketplace remove radcns-mem-janitor` 로 치우고, 위의 정식 설치로 돌아갑니다.
 
 올리기 전에 확인:
 
@@ -68,14 +78,14 @@ claude plugin validate marketplace      # 이 목록
 
 ## 플러그인 추가하기
 
-1. 플러그인을 조직 `radcns-dev` 밑 자기 저장소로 만듭니다. 이름은 위의 이름 규칙을 따르고, `claude-`·`anthropic-` 으로 시작할 수 없습니다(예약 이름).
+1. 플러그인을 조직 `radcns-dev` 밑 자기 저장소로 만듭니다. 플러그인 이름은 `radcns-<이름>`, 저장소 이름은 위의 이름 규칙을 따릅니다.
 2. `.claude-plugin/marketplace.json` 의 `plugins` 에 항목을 더합니다.
 
    ```json
    {
-     "name": "플러그인-이름",
+     "name": "radcns-<이름>",
      "description": "한 줄 설명",
-     "source": { "source": "github", "repo": "radcns-dev/플러그인-이름" }
+     "source": { "source": "github", "repo": "radcns-dev/<저장소>" }
    }
    ```
 
