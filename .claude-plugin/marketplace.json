@@ -28,6 +28,11 @@
         "source": "github",
         "repo": "radcns-dev/deliverable-docs-skill"
       }
+    },
+    {
+      "name": "radcns-all",
+      "description": "RADCNS 플러그인 전부를 한 번에 설치한다(radcns-writing-style, radcns-deliverable-docs, radcns-mem-janitor)",
+      "source": "./plugins/radcns-all"
     }
   ]
 }

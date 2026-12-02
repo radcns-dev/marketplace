@@ -31,7 +31,15 @@ Claude Code 안에서:
 /plugin install radcns-mem-janitor@radcns-dev
 ```
 
-필요한 것만 골라 설치하면 됩니다. 설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
+필요한 것만 골라 설치하면 됩니다. 전부 받으려면 묶음 플러그인 `radcns-all` 하나만 설치합니다.
+
+```
+/plugin install radcns-all@radcns-dev
+```
+
+`radcns-all` 은 내용 없이 위 세 플러그인을 함께 설치하게만 합니다(`plugins/radcns-all/`). `radcns-all` 을 지워도 함께 설치된 플러그인은 남으니, 빼려면 하나씩 지웁니다.
+
+설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
 
 - 목록 새로 받기: `/plugin marketplace update radcns-dev`
 - 지우기: `/plugin uninstall radcns-mem-janitor@radcns-dev`
@@ -89,7 +97,8 @@ claude plugin validate marketplace      # 이 목록
    }
    ```
 
-3. `claude plugin validate .` 가 통과하는지 확인하고 올립니다.
+3. `plugins/radcns-all/.claude-plugin/plugin.json` 의 `dependencies` 에 이름을 더하고 `version` 을 올립니다. 그래야 `radcns-all` 로 설치한 사람도 새 플러그인을 받습니다.
+4. `claude plugin validate .` 가 통과하는지 확인하고 올립니다.
 
 ## 라이선스
 

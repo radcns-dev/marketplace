@@ -1,0 +1,14 @@
+{
+  "name": "radcns-all",
+  "version": "1.0.0",
+  "description": "RADCNS 플러그인을 한 번에 설치한다. 내용은 없고 radcns-writing-style, radcns-deliverable-docs, radcns-mem-janitor 를 함께 설치하게 한다",
+  "author": {
+    "name": "RADCNS"
+  },
+  "license": "LicenseRef-Proprietary",
+  "dependencies": [
+    "radcns-writing-style",
+    "radcns-deliverable-docs",
+    "radcns-mem-janitor"
+  ]
+}
