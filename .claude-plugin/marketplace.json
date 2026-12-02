@@ -9,24 +9,24 @@
       "name": "radcns-mem-janitor",
       "description": "claude-mem 이 남기는 찌꺼기(끝나지 않은 세션 표시, 빈 관찰 폴더, 쌓이는 관찰 대화, 부모 잃은 mcp-server 프로세스)를 하루 한 번 정리한다. /radcns-mem-janitor:mem-cleanup 명령 포함",
       "source": {
-        "source": "github",
-        "repo": "radcns-dev/claude-mem-janitor"
+        "source": "url",
+        "url": "https://github.com/radcns-dev/claude-mem-janitor.git"
       }
     },
     {
       "name": "radcns-writing-style",
       "description": "커밋 메시지 문체 + 주석 컨벤션 + 납품 repo 커밋 이관 (스킬 2개: writing-style, deliver)",
       "source": {
-        "source": "github",
-        "repo": "radcns-dev/writing-style-skill"
+        "source": "url",
+        "url": "https://github.com/radcns-dev/writing-style-skill.git"
       }
     },
     {
       "name": "radcns-deliverable-docs",
       "description": "납품 산출물(docs/output) 생성·검증·검수 절차 — ERD·테이블/API 정의서·코드·배치·구성도와 PDF",
       "source": {
-        "source": "github",
-        "repo": "radcns-dev/deliverable-docs-skill"
+        "source": "url",
+        "url": "https://github.com/radcns-dev/deliverable-docs-skill.git"
       }
     },
     {

@@ -20,7 +20,7 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 
 ## 설치
 
-GitHub 조직 `radcns-dev` 의 저장소를 읽을 수 있어야 합니다. 터미널에서 `git ls-remote https://github.com/radcns-dev/marketplace.git` 이 되면 준비된 것입니다. 안 되면 조직에 초대받았는지 확인하고 GitHub 로그인(`gh auth login` 등)을 먼저 해 두세요.
+공개 저장소라 GitHub 계정이나 로그인 없이 설치할 수 있습니다.
 
 Claude Code 안에서:
 
@@ -93,9 +93,11 @@ claude plugin validate marketplace      # 이 목록
    {
      "name": "radcns-<이름>",
      "description": "한 줄 설명",
-     "source": { "source": "github", "repo": "radcns-dev/<저장소>" }
+     "source": { "source": "url", "url": "https://github.com/radcns-dev/<저장소>.git" }
    }
    ```
+
+   `{"source": "github", "repo": ...}` 형식은 쓰지 않습니다. 이 형식은 SSH 로 받아서, GitHub 에 SSH 키를 등록하지 않은 사람은 공개 저장소인데도 설치에 실패합니다.
 
 3. `plugins/radcns-all/.claude-plugin/plugin.json` 의 `dependencies` 에 이름을 더하고 `version` 을 올립니다. 그래야 `radcns-all` 로 설치한 사람도 새 플러그인을 받습니다.
 4. `claude plugin validate .` 가 통과하는지 확인하고 올립니다.
