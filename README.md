@@ -11,6 +11,7 @@ RADCNS 사내에서 쓰는 Claude Code 플러그인을 한 곳에서 받아 설�
 | `radcns-writing-style` | `radcns-writing-style:writing-style` (자동)<br>`/radcns-writing-style:deliver` | 커밋 메시지와 코드 주석을 사람이 쓴 것처럼 남기는 규칙. 개발 저장소의 커밋을 납품용 저장소로 옮기는 `deliver` 스킬도 들어 있습니다. | https://github.com/radcns-dev/writing-style-skill |
 | `radcns-deliverable-docs` | `radcns-deliverable-docs:deliverable-docs` (자동) | 납품 산출물(ERD, 테이블·API 정의서, 코드·배치 목록, 구성도와 PDF)을 만들고 검증·검수하는 절차. `radcns-writing-style` 과 짝으로 씁니다. | https://github.com/radcns-dev/deliverable-docs-skill |
 | `radcns-mem-janitor` | `/radcns-mem-janitor:mem-cleanup` + 세션 시작 훅 | claude-mem 이 남기는 찌꺼기를 하루 한 번 정리합니다. claude-mem 을 안 쓰면 아무것도 하지 않습니다. | https://github.com/radcns-dev/claude-mem-janitor |
+| `radcns-constitution-workflow` | `radcns-constitution-workflow:constitution-workflow` (자동)<br>`radcns-constitution-workflow:apply-harness` (요청 시)<br>`/radcns-constitution-workflow:init` · `:harness` · `:status` | 헌법 문서 체계와 PDCA 작업 틀을 세우고(설계 시작), 멀티 에이전트 하네스(분배·보고 스크립트, 보고 강제·수신 주입 훅, 복원 스크립트)를 요청할 때만 설치합니다. 플러그인을 설치해도 하네스 장치는 자동으로 깔리지 않습니다. | https://github.com/radcns-dev/constitution-workflow-skill |
 
 ### 이름 규칙
 
@@ -29,6 +30,7 @@ Claude Code 안에서:
 /plugin install radcns-writing-style@radcns-dev
 /plugin install radcns-deliverable-docs@radcns-dev
 /plugin install radcns-mem-janitor@radcns-dev
+/plugin install radcns-constitution-workflow@radcns-dev
 ```
 
 필요한 것만 골라 설치하면 됩니다. 전부 받으려면 묶음 플러그인 `radcns-all` 하나만 설치합니다.
@@ -37,9 +39,9 @@ Claude Code 안에서:
 /plugin install radcns-all@radcns-dev
 ```
 
-`radcns-all` 은 내용 없이 위 세 플러그인을 함께 설치하게만 합니다(`plugins/radcns-all/`). `radcns-all` 을 지워도 함께 설치된 플러그인은 남으니, 빼려면 하나씩 지웁니다.
+`radcns-all` 은 내용 없이 위 네 플러그인을 함께 설치하게만 합니다(`plugins/radcns-all/`). `radcns-all` 을 지워도 함께 설치된 플러그인은 남으니, 빼려면 하나씩 지웁니다.
 
-설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다.
+설치한 뒤 Claude Code 를 새로 시작하면 적용됩니다. `radcns-constitution-workflow` 는 설치만으로 하네스 장치가 프로젝트에 깔리지 않습니다 — 하네스 반영을 요청할 때만, 목록을 확인받은 뒤에 깔립니다.
 
 - 목록 새로 받기: `/plugin marketplace update radcns-dev`
 - 지우기: `/plugin uninstall radcns-mem-janitor@radcns-dev`
@@ -53,6 +55,8 @@ Claude Code 안에서:
 | `radcns-writing-style` | `writing-style-skill`, `writing-style` |
 | `radcns-deliverable-docs` | `deliverable-docs-skill`, `deliverable-docs` |
 | `radcns-mem-janitor` | `mem-janitor` |
+| `radcns-constitution-workflow` | `constitution-workflow-skill`, `constitution-workflow` |
+| `radcns-constitution-workflow` | `radcns-constitution-workflow:constitution-workflow` (자동)<br>`radcns-constitution-workflow:apply-harness` (요청 시)<br>`/radcns-constitution-workflow:init` · `:harness` · `:status` | 헌법 문서 체계와 PDCA 작업 틀을 세우고(설계 시작), 멀티 에이전트 하네스(분배·보고 스크립트, 보고 강제·수신 주입 훅, 복원 스크립트)를 요청할 때만 설치합니다. 플러그인을 설치해도 하네스 장치는 자동으로 깔리지 않습니다. | https://github.com/radcns-dev/constitution-workflow-skill |
 
 예전에 같은 이름(`radcns-dev`)의 마켓플레이스를 다른 주소(gitlab 등)로 등록해 둔 적이 있으면 이름이 겹칩니다. `/plugin marketplace remove radcns-dev` 로 옛 것을 지운 뒤 위 명령으로 다시 등록하세요.
 
@@ -66,6 +70,7 @@ git clone https://github.com/radcns-dev/marketplace.git
 git clone https://github.com/radcns-dev/claude-mem-janitor.git
 git clone https://github.com/radcns-dev/writing-style-skill.git
 git clone https://github.com/radcns-dev/deliverable-docs-skill.git
+git clone https://github.com/radcns-dev/constitution-workflow-skill.git
 ```
 
 고친 플러그인을 올리기 전에 로컬 폴더에서 바로 설치해 봅니다. 플러그인 저장소는 저마다 플러그인 이름과 같은 이름의 시험용 목록을 갖고 있습니다. 예를 들어 `radcns-mem-janitor` 는 Claude Code 안에서:

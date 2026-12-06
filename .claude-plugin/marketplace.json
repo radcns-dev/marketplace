@@ -30,8 +30,16 @@
       }
     },
     {
+      "name": "radcns-constitution-workflow",
+      "description": "헌법 문서 체계 + PDCA + 멀티 에이전트 하네스(분배·보고 스크립트, 보고 강제·수신 주입 훅, 복원 스크립트). 스킬 2개와 명령 3개 — 하네스는 요청할 때만 깔림",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/radcns-dev/constitution-workflow-skill.git"
+      }
+    },
+    {
       "name": "radcns-all",
-      "description": "RADCNS 플러그인 전부를 한 번에 설치한다(radcns-writing-style, radcns-deliverable-docs, radcns-mem-janitor)",
+      "description": "RADCNS 플러그인 전부를 한 번에 설치한다(radcns-writing-style, radcns-deliverable-docs, radcns-mem-janitor, radcns-constitution-workflow)",
       "source": "./plugins/radcns-all"
     }
   ]
