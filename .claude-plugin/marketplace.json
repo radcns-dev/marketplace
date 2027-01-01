@@ -38,6 +38,14 @@
       }
     },
     {
+      "name": "radcns-design-sets",
+      "description": "디자인셋(디자인 규칙 + 토큰 + 복사해 쓰는 화면 코드) 모음에서 하나를 골라 프로젝트에 적용한다. 비공개 저장소라 권한이 있는 사람만 설치된다",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/radcns-dev/design-sets.git"
+      }
+    },
+    {
       "name": "radcns-all",
       "description": "RADCNS 플러그인 전부를 한 번에 설치한다(radcns-writing-style, radcns-deliverable-docs, radcns-mem-janitor, radcns-constitution-workflow)",
       "source": "./plugins/radcns-all"
